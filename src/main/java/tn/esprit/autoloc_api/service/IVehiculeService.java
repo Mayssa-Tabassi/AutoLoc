@@ -1,6 +1,7 @@
 package tn.esprit.autoloc_api.service;
 
 import java.util.List;
+import tn.esprit.autoloc_api.dto.VehiculeDTO;
 import tn.esprit.autoloc_api.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc_api.dto.VehiculeResponseDTO;
 
@@ -15,4 +16,10 @@ public interface IVehiculeService {
     VehiculeResponseDTO update(Long id, VehiculeRequestDTO dto);
 
     void deleteById(Long id);
+
+    /** Ajoute l'équipement à la liste des équipements du véhicule. */
+    VehiculeDTO affecterVehiculeAEquipement(Long idVehicule, Long idEquipement);
+
+    /** Ouvre une maintenance (début aujourd'hui) sur le véhicule désigné par son immatriculation. */
+    VehiculeDTO affecterMaintenanceAvehicule(String description, String immatriculation);
 }

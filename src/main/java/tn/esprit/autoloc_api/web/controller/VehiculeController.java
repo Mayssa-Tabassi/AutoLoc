@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import tn.esprit.autoloc_api.dto.VehiculeDTO;
 import tn.esprit.autoloc_api.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc_api.dto.VehiculeResponseDTO;
 import tn.esprit.autoloc_api.service.IVehiculeService;
@@ -69,13 +70,19 @@ public class VehiculeController {
             @ApiResponse(responseCode = "404", description = "Ressource introuvable"),
             @ApiResponse(responseCode = "400", description = "Données invalides")
     })
-    @PutMapping("/{id}")
-    public VehiculeResponseDTO update(
-            @Parameter(description = "Identifiant")
-            @PathVariable Long id,
-            @RequestBody VehiculeRequestDTO dto) {
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public VehiculeDTO affecterVehiculeAEquipement(
+            @PathVariable Long idVehicule,
+            @PathVariable Long idEquipement) {
+        return vehiculeService.affecterVehiculeAEquipement(idVehicule, idEquipement);
+    }
 
-        return vehiculeService.update(id, dto);
+    @PostMapping("/maintenance")
+    @ResponseStatus(HttpStatus.CREATED)
+    public VehiculeDTO affecterMaintenanceAvehicule(
+            @RequestParam String description,
+            @RequestParam String immatriculation) {
+        return vehiculeService.affecterMaintenanceAvehicule(description, immatriculation);
     }
 
     // DELETE

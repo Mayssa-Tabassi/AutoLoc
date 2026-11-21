@@ -5,7 +5,8 @@ import tn.esprit.autoloc_api.domain.Equipement;
 import tn.esprit.autoloc_api.domain.Vehicule;
 import tn.esprit.autoloc_api.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc_api.dto.VehiculeResponseDTO;
-
+import tn.esprit.autoloc_api.domain.Maintenance;
+import tn.esprit.autoloc_api.dto.VehiculeDTO;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -29,6 +30,21 @@ public class VehiculeMapper {
         vehicule.setStatut(dto.statut());
     }
 
+    public VehiculeDTO toDTO(Vehicule v, List<Maintenance> maintenances) {
+        Set<Long> equipementIds = v.getEquipements() == null
+                ? Set.of()
+                : v.getEquipements().stream()
+                .map(Equipement::getIdEquipement)
+                .collect(Collectors.toSet());
+        Set<Long> maintenanceIds = maintenances.stream()
+                .map(Maintenance::getIdMaintenance)
+                .collect(Collectors.toSet());
+
+        return new VehiculeDTO(v.getIdVehicule(), v.getImmatriculation(), v.getMarque(),
+                v.getModele(), v.getCategorie(), v.getTarifJournalier(), v.getStatut(),
+                v.getAgence() == null ? null : v.getAgence().getIdAgence(),
+                equipementIds, maintenanceIds);
+    }
     public VehiculeResponseDTO toResponse(Vehicule v) {
         Set<Long> equipementIds = v.getEquipements() == null
                 ? Set.of()

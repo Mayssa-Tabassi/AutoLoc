@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc_api.dto.ReservationRequestDTO;
 import tn.esprit.autoloc_api.dto.ReservationResponseDTO;
+import tn.esprit.autoloc_api.dto.ReservationWithContratRequestDTO;
 import tn.esprit.autoloc_api.service.IReservationService;
 
 import java.util.List;
@@ -74,5 +75,21 @@ public class ReservationController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         reservationService.deleteById(id);
+    }
+    // 1) PUT /api/reservations/{idReservation}/client?nom=...&prenom=...
+    @PutMapping("/{idReservation}/client")
+    public ReservationResponseDTO affecterReservationAClient(
+            @PathVariable Long idReservation,
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return reservationService.affecterReservationAClient(idReservation, nom, prenom);
+    }
+
+    // 5) POST /api/reservations/avec-contrat
+    @PostMapping("/avec-contrat")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ReservationResponseDTO creerReservationEtContratAssocie(
+            @Valid @RequestBody ReservationWithContratRequestDTO body) {
+        return reservationService.creerReservationEtContratAssocie(body);
     }
 }
