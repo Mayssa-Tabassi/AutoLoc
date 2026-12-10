@@ -25,4 +25,10 @@ public interface IContratRepository extends CrudRepository<Contrat, Long> {
             """)
     List<Contrat> findContratsArrivantAEcheance(@Param("debut") LocalDate debut,
                                                 @Param("fin") LocalDate fin);
+
+    // ===== Requête keyword (dérivée du nom de méthode) =====
+
+    /** Contrats d'un client : Contrat -> reservation -> client (nom et prénom). */
+    List<Contrat> findByReservationClientNomIgnoreCaseAndReservationClientPrenomIgnoreCase(
+            String nom, String prenom);
 }
