@@ -10,8 +10,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc_api.domain.Agence;
 import tn.esprit.autoloc_api.dto.AgenceResponseDTO;
+import tn.esprit.autoloc_api.dto.ChiffreAffaireAgenceDTO;
 import tn.esprit.autoloc_api.service.IAgenceService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Tag(name = "Agences", description = "Gestion des agences de location")
@@ -38,7 +40,15 @@ public class AgenceController {
     public AgenceResponseDTO findById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         return agenceService.findById(id);
     }
-
+    @GetMapping("/chiffre-affaires")
+    public List<ChiffreAffaireAgenceDTO> chiffreAffairesParAgence() {
+        return agenceService.chiffreAffairesParAgence();
+    }
+    @GetMapping("/contrats-superieurs")
+    public List<AgenceResponseDTO> findAgencesAvecContratSuperieur(
+            @RequestParam BigDecimal montant) {
+        return agenceService.findAgencesAvecContratSuperieur(montant);
+    }
     @Operation(summary = "Créer une agence")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Opération réussie"),

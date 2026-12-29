@@ -7,6 +7,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
+import jakarta.validation.Valid;
+
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
@@ -62,11 +64,14 @@ public class ClientController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ClientResponseDTO create(
-            @RequestBody ClientRequestDTO dto) {
+            @Valid @RequestBody ClientRequestDTO dto) {
 
         return clientService.create(dto);
     }
-
+    @GetMapping("/top5")
+    public List<ClientResponseDTO> findTop5ClientsByReservations() {
+        return clientService.findTop5ClientsByReservations();
+    }
     // UPDATE
     @Operation(summary = "Modifier un client")
     @ApiResponses({
@@ -81,7 +86,7 @@ public class ClientController {
     public ClientResponseDTO update(
             @Parameter(description = "Identifiant")
             @PathVariable Long id,
-            @RequestBody ClientRequestDTO dto) {
+            @Valid @RequestBody ClientRequestDTO dto) {
 
         return clientService.update(id, dto);
     }

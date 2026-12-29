@@ -4,6 +4,7 @@ package tn.esprit.autoloc_api.service;
 import java.util.List;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -40,7 +41,18 @@ public class ClientServiceImpl implements IClientService {
 
         return clientMapper.toResponse(charger(id));
     }
+    @Override
+    @Transactional(readOnly = true)
+    public List<ClientResponseDTO> findTop5ClientsByReservations() {
 
+        List<Client> clients = clientRepository.findTopClientsByReservations(
+                PageRequest.of(0, 5)
+        );
+
+        return clients.stream()
+                .map(clientMapper::toResponse)
+                .toList();
+    }
     // FIND ALL
     @Override
     @Transactional(readOnly = true)

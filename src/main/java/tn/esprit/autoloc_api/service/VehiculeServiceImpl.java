@@ -9,11 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import tn.esprit.autoloc_api.domain.Agence;
-import tn.esprit.autoloc_api.domain.Equipement;
-import tn.esprit.autoloc_api.domain.Maintenance;
-import tn.esprit.autoloc_api.domain.StatutVehicule;
-import tn.esprit.autoloc_api.domain.Vehicule;
+import tn.esprit.autoloc_api.domain.*;
 import tn.esprit.autoloc_api.dto.VehiculeDTO;
 import tn.esprit.autoloc_api.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc_api.exception.ConflictException;
@@ -65,7 +61,17 @@ public class VehiculeServiceImpl implements IVehiculeService {
         existant.setEquipements(chargerEquipements(dto.equipementIds()));
         return vehiculeMapper.toResponse(vehiculeRepository.save(existant));
     }
+    @Override
+    public List<Vehicule> findVehiculesDisponibles(
+            String ville,
+            CategorieVehicule categorie,
+            LocalDate dateDebut,
+            LocalDate dateFin) {
 
+        return vehiculeRepository.findVehiculesDisponibles(
+                ville, categorie, dateDebut, dateFin
+        );
+    }
     @Override
     @Transactional
     public void deleteById(Long id) {

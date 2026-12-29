@@ -1,5 +1,6 @@
 package tn.esprit.autoloc_api.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -8,11 +9,8 @@ import jakarta.validation.constraints.PastOrPresent;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
-/**
- * Données reçues par l'API pour créer ou modifier un contrat.
- * L'identifiant n'est jamais fourni par le client.
- */
 public record ContratRequestDTO(
 
         @NotNull(message = "La date de signature est obligatoire")
@@ -30,6 +28,10 @@ public record ContratRequestDTO(
 
         @NotNull(message = "L'identifiant de la réservation est obligatoire")
         @Positive(message = "L'identifiant de la réservation doit être strictement positif")
-        Long reservationId
+        Long reservationId,
+
+        @Valid
+        List<PaiementRequestDTO> paiements
+
 ) {
 }

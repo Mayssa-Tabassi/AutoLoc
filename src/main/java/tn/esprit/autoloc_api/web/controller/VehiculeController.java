@@ -9,14 +9,18 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import tn.esprit.autoloc_api.domain.CategorieVehicule;
+import tn.esprit.autoloc_api.domain.Vehicule;
 import tn.esprit.autoloc_api.dto.VehiculeDTO;
 import tn.esprit.autoloc_api.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc_api.dto.VehiculeResponseDTO;
 import tn.esprit.autoloc_api.service.IVehiculeService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Véhicules", description = "Gestion des véhicules")
@@ -76,7 +80,19 @@ public class VehiculeController {
             @PathVariable Long idEquipement) {
         return vehiculeService.affecterVehiculeAEquipement(idVehicule, idEquipement);
     }
+    @GetMapping("/disponibles")
+    public List<Vehicule> getVehiculesDisponibles(
+            @RequestParam String ville,
+            @RequestParam CategorieVehicule categorie,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate dateDebut,
+            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+            LocalDate dateFin) {
 
+        return vehiculeService.findVehiculesDisponibles(
+                ville, categorie, dateDebut, dateFin
+        );
+    }
     @PostMapping("/maintenance")
     @ResponseStatus(HttpStatus.CREATED)
     public VehiculeDTO affecterMaintenanceAvehicule(

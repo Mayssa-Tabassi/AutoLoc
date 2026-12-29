@@ -13,9 +13,12 @@ public interface IContratService {
     ContratResponseDTO findById(Long id);
 
     List<ContratResponseDTO> findAll();
-
+    List<ContratResponseDTO> findByClient(String nom, String prenom);
     ContratResponseDTO update(Long id, ContratRequestDTO contrat);
-
+    List<ContratResponseDTO> findContratsArrivantAEcheance(
+            LocalDate debut,
+            LocalDate fin
+    );
     void deleteById(Long id);
 
     /** Crée un contrat pour l'unique réservation (sans contrat) couvrant ces dates. */
